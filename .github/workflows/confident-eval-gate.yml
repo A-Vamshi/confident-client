@@ -1,0 +1,35 @@
+name: Confident PR Eval Gate
+
+on:
+  pull_request:
+  push:
+    branches: ["ci-temp"]
+
+permissions:
+  contents: read
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      CONFIDENT_BASE_URL: "https://swiftly-portable-sediment.ngrok-free.dev"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: "python"
+        run: |
+          pipx install poetry
+          poetry config virtualenvs.in-project true
+          poetry install
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Confident PR Eval Gate
+        uses: confident-ai/confident-actions/actions/eval-gate@v1
+        with:
+          base_url: "https://swiftly-portable-sediment.ngrok-free.dev"
+          dataset_alias: "my-dataset"
+          dataset_version: "latest"
+          confident_api_key: ${{ secrets.CONFIDENT_API_KEY }}
