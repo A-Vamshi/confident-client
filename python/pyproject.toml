@@ -44,6 +44,7 @@ aiohttp = "^3.9.0"
 pytest = "^8.0.0"
 ruff = "^0.13.0"
 black = "^25.1.0"
+deepeval = { git = "https://github.com/A-Vamshi/deepeval.git", rev = "b2dbd4adbc1f7b2fc45b22bbe4da5c3154b53616", python = ">=3.10" }
 
 [build-system]
 requires = ["poetry-core"]
